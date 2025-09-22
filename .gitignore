@@ -1,0 +1,31 @@
+# Compiled binary
+minesweeper
+
+# Object files
+*.o
+*.obj
+
+# Dependency files
+*.d
+
+# SFML build artifacts (if any)
+*.dll
+*.so
+*.dylib
+
+# macOS system files
+.DS_Store
+
+# IDE/project files
+.vscode/
+.idea/
+*.swp
+
+# Backup files
+*~
+
+# Logs
+*.log
+
+# Leaderboard file (kept local, not shared across repos)
+files/leaderboard.txt
