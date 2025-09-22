@@ -29,3 +29,6 @@ minesweeper
 
 # Leaderboard file (kept local, not shared across repos)
 files/leaderboard.txt
+
+# Project Specifications
+Minesweeper.pdf
