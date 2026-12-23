@@ -12,28 +12,11 @@ Change the three lines in [board_config.cfg](files/board_config.cfg) to set the 
 
 Use a C++17 compiler and SFML 2.x. Run the game from the repository root so it can load the font, images and board settings from `files/`.
 
-The [Makefile](Makefile) uses the Apple Silicon Homebrew path `/opt/homebrew/opt/sfml@2`. With that layout, run these commands.
+Run `make test` with just a C++17 compiler and Make to check flagging, expansion, wins and resets without opening a window or installing SFML.
 
-```sh
-brew install sfml@2
-make run
-```
+On macOS, install `sfml@2` with Homebrew. On Linux, install the SFML 2 development libraries and `pkg-config`. Then run `make run` from the project root.
 
-If your Homebrew prefix differs, use the paths returned by Homebrew.
-
-```sh
-sfml="$(brew --prefix sfml@2)"
-g++ -std=c++17 -I"$sfml/include" main.cpp -o minesweeper \
-  -L"$sfml/lib" -lsfml-graphics -lsfml-window -lsfml-system
-./minesweeper
-```
-
-On Linux with the SFML 2 development libraries on the compiler’s default search paths, build directly.
-
-```sh
-g++ -std=c++17 main.cpp -o minesweeper -lsfml-graphics -lsfml-window -lsfml-system
-./minesweeper
-```
+The [Makefile](Makefile) checks Homebrew, then pkg-config and standard system paths. If your installation is elsewhere, use `make run SFML_PREFIX=/path/to/sfml`.
 
 For a Windows build, configure the same SFML 2 graphics, window and system libraries in your C++ project and set the working directory to the repository root.
 

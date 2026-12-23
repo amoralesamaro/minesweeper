@@ -4,8 +4,6 @@
 #include <random>
 #include <chrono>
 
-#include <SFML/Graphics.hpp>
-
 using namespace std;
 
 class MinesweeperGame
@@ -188,6 +186,7 @@ public:
         mines = other.mines;
         flagsCount = other.flagsCount;
         gameOver = other.gameOver;
+        winner = other.winner;
 
         // Allocate new memory
         board = new int *[rows];
@@ -306,7 +305,8 @@ public:
 
     void expand(int row, int col)
     {
-        if (row < 0 || row >= rows || col < 0 || col >= cols || userBoard[row][col] == CELL_UNCOVERED)
+        if (row < 0 || row >= rows || col < 0 || col >= cols ||
+            userBoard[row][col] == CELL_UNCOVERED || userBoard[row][col] == CELL_FLAG)
         {
             return;
         }
