@@ -18,6 +18,8 @@ On macOS, install `sfml@2` with Homebrew. On Linux, install the SFML 2 developme
 
 The [Makefile](Makefile) checks Homebrew, then pkg-config and standard system paths. If your installation is elsewhere, use `make run SFML_PREFIX=/path/to/sfml`.
 
+If you use the official SFML 2.6.2 macOS archive, copy its `extlibs/freetype.framework` directory into its `Frameworks/` directory. Set `SFML_PREFIX` to the extracted folder containing `include/` and `lib/`. The Makefile adds that library directory to the runtime search path on macOS and Linux.
+
 For a Windows build, configure the same SFML 2 graphics, window and system libraries in your C++ project and set the working directory to the repository root.
 
 ## Code guide
